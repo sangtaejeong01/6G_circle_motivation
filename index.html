@@ -233,8 +233,8 @@
       </div>
       <div class="m1guessfb" id="m1guessfb" role="status" aria-live="polite"></div>
       <div class="row">
-        <button class="btn" id="rollBtn" onclick="rollM1()">🌀 굴리기</button>
-        <button class="btn ghost" onclick="resetM1()">↺ 다시</button>
+        <button class="btn" id="rollBtn" aria-label="원을 굴려 둘레 재기" onclick="rollM1()">🌀 굴리기</button>
+        <button class="btn ghost" aria-label="미션 1 다시 굴리기" onclick="resetM1()">↺ 다시</button>
         <span class="spacer"></span>
       </div>
       <div class="m1hint" id="m1hint">🔁 <b>다른 물체로도 굴려 보세요!</b> 🪙 동전부터 🚲 자전거 바퀴까지 — 크기가 달라도 결과가 어떻게 되는지 비교해 봐요.</div>
@@ -262,13 +262,13 @@
       <p class="lead">원을 부채꼴로 <b>잘게 잘라</b> 옆으로 펼치면? 조각이 <b>슬라이드</b>하며 직사각형으로 변신해요.</p>
       <div class="stage"><canvas id="c2" width="900" height="360" role="img" aria-label="원을 부채꼴 조각으로 잘라 직사각형으로 변신시키는 장면. 가로는 원주의 절반, 세로는 반지름"></canvas></div>
       <div class="row" style="margin:2px 0 8px">
-        <button class="btn" id="m2morphBtn" onclick="toggleMorph()">✨ 직사각형으로 펼치기 ▶</button>
-        <button class="btn ghost" onclick="resetM2()">↺ 원으로 모으기</button>
+        <button class="btn" id="m2morphBtn" aria-label="부채꼴을 직사각형으로 펼치거나 다시 원으로 모으기" onclick="toggleMorph()">✨ 직사각형으로 펼치기 ▶</button>
+        <button class="btn ghost" aria-label="조각을 다시 원으로 모으기" onclick="resetM2()">↺ 원으로 모으기</button>
         <span class="spacer"></span>
       </div>
       <div class="slider-wrap">
         <span style="font-weight:800;color:var(--muted)">조각 수</span>
-        <input type="range" id="pcs" min="6" max="64" step="2" value="8" oninput="drawM2()">
+        <input type="range" id="pcs" min="6" max="64" step="2" value="8" oninput="drawM2()" aria-label="부채꼴 조각 수 조절">
         <span class="pieces"><span id="pcsN">8</span>조각</span>
       </div>
       <div class="readouts">
@@ -295,10 +295,10 @@
       <button class="btn ghost" id="readBtn" type="button" onclick="readAloud()" title="문제를 소리로 읽어줍니다" style="margin:2px 0 8px">🔊 읽어주기</button>
       <button class="btn ghost" id="hintToggle" type="button" onclick="toggleHint()" aria-expanded="false" title="문제의 힌트를 보거나 숨깁니다" style="margin:2px 0 8px">💡 힌트 보기</button>
       <div class="answer">
-        <input type="number" id="ans" inputmode="decimal" placeholder="어림값">
+        <input type="number" id="ans" inputmode="decimal" aria-label="어림한 값 입력" placeholder="어림값">
         <span class="unit" id="aunit"></span>
-        <button class="btn" onclick="checkAns()">제출</button>
-        <button class="btn ghost" id="nextQ" onclick="nextQuestion()" style="display:none">다음 문제 →</button>
+        <button class="btn" onclick="checkAns()" aria-label="어림값 제출하고 채점하기">제출</button>
+        <button class="btn ghost" id="nextQ" onclick="nextQuestion()" aria-label="다음 문제로 이동" style="display:none">다음 문제 →</button>
       </div>
       <div class="feedback" id="fb" role="status" aria-live="polite"></div>
       <div class="row" style="margin-top:8px">
@@ -320,9 +320,9 @@
         <div class="goal">📌 <b>오늘 배울 내용</b><br>· 원주율(π) ≈ 3.14, &nbsp;<b>원주 = 지름 × 3.14</b><br>· <b>원의 넓이 = 반지름 × 반지름 × 3.14</b><br><span style="font-size:13px;color:var(--muted)">※ 원주율은 3.1415…로 끝없이 이어지는 수예요. 6학년에서는 약 3.14로 약속해 계산해요.</span></div>
         <div class="cquiz">
           <div class="cqtitle">✏️ 빠른 확인</div>
-          <div class="cqrow"><span>원주 = 지름 ×</span><input id="cq1" inputmode="decimal" placeholder="?" aria-label="원주는 지름 곱하기 얼마"><span class="cqfb" id="cq1fb" role="status" aria-live="polite"></span></div>
-          <div class="cqrow"><span>원의 넓이 = 반지름 × 반지름 ×</span><input id="cq2" inputmode="decimal" placeholder="?" aria-label="원의 넓이는 반지름 곱하기 반지름 곱하기 얼마"><span class="cqfb" id="cq2fb" role="status" aria-live="polite"></span></div>
-          <button class="btn" onclick="checkClosing()" style="margin-top:6px">확인</button>
+          <div class="cqrow"><span>원주 = 지름 ×</span><input id="cq1" inputmode="decimal" placeholder="소수로 입력" aria-label="원주는 지름 곱하기 얼마"><span class="cqfb" id="cq1fb" role="status" aria-live="polite"></span></div>
+          <div class="cqrow"><span>원의 넓이 = 반지름 × 반지름 ×</span><input id="cq2" inputmode="decimal" placeholder="소수로 입력" aria-label="원의 넓이는 반지름 곱하기 반지름 곱하기 얼마"><span class="cqfb" id="cq2fb" role="status" aria-live="polite"></span></div>
+          <button class="btn" onclick="checkClosing()" style="margin-top:6px" aria-label="빠른 확인 답 채점하기">확인</button>
         </div>
       </div>
       <div class="row" style="margin-top:10px">
@@ -372,8 +372,9 @@ function toggleTeacher(){
 }
 function setStep(i){
   document.querySelectorAll("#steps .dot").forEach(d=>{
-    const di=+d.dataset.i; d.classList.toggle("active", di===i && i<3);
+    const di=+d.dataset.i; const isActive=di===i && i<3; d.classList.toggle("active", isActive);
     d.classList.toggle("done", di<i);
+    if(isActive){ d.setAttribute("aria-current","step"); } else { d.removeAttribute("aria-current"); }
   });
 }
 function show(id){
@@ -800,6 +801,7 @@ function buildSummary(){
   parts.push('🎯 미션 3 — 실생활 어림 도전 점수 <b>'+score+'점</b>!');
   const grade=(score>=22)?'최고예요!':(score>=15)?'훌륭해요!':'잘했어요!';
   parts.push('🏅 종합 — <b>'+grade+'</b>');
+  parts.push('💡 핵심 — <b>원주율(π)</b>은 둘레 ÷ 지름으로, 약 <b>3.14</b>예요.');
   el.innerHTML=parts.map(function(p){return '<div class="sline">'+p+'</div>';}).join('');
 }
 function checkClosing(){
