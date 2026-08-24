@@ -356,7 +356,7 @@
         <thead><tr><th>물체</th><th>지름</th><th>둘레</th><th>둘레 ÷ 지름</th></tr></thead>
         <tbody></tbody>
       </table>
-      <div class="insight" id="m1insight" role="status" aria-live="polite">✨ 발견! 원의 크기가 달라도 <u>둘레 ÷ 지름</u>은 항상 <b>약 3.14</b>. 이 일정한 값을 <b>원주율(π)</b>이라고 해요. <span style="font-weight:600">(원주율은 3.1415…로 끝없이 이어져, 6학년에서는 <b>약 3.14</b>로 약속해요.)</span></div>
+      <div class="insight" id="m1insight" role="status" aria-live="polite">✨ 발견! 원의 크기가 달라도 <u>둘레 ÷ 지름</u>은 항상 <b>약 3.14</b>. 이 일정한 값을 <b>원주율</b>이라고 해요. <span style="font-weight:600">(원주율은 3.1415…로 끝없이 이어져, 6학년에서는 <b>약 3.14</b>로 약속해요.)</span></div>
       <div class="foot">
         <span class="teacher">💬 <b>함께 생각해요</b> · 원이 커지면 둘레와 지름의 관계도 달라질까요?</span>
         <span class="spacer"></span>
@@ -849,7 +849,7 @@ function finishM1(){
     // 모든 비율 칸을 차례로 빛나게 해서 "항상 3.14"를 한눈에
     ratios.forEach((td,i)=>{ setTimeout(()=>{ td.classList.remove("flash"); void td.offsetWidth; td.classList.add("flash"); }, i*220); });
     const ro=document.querySelector(".readouts .ro.hl"); if(ro){ ro.classList.remove("flash"); void ro.offsetWidth; ro.classList.add("flash"); }
-    if(hint){ hint.innerHTML='✅ <b>보이나요?</b> 물체 크기가 제각각이어도 <b>둘레 ÷ 지름</b> 칸은 모두 <b>약 3.14</b> — 이 일정한 값이 바로 원주율(π)이에요!'; }
+    if(hint){ hint.innerHTML='✅ <b>보이나요?</b> 물체 크기가 제각각이어도 <b>둘레 ÷ 지름</b> 칸은 모두 <b>약 3.14</b> — 이 일정한 값이 바로 원주율이에요!'; }
   } else if(hint){
     hint.innerHTML='👍 하나 굴렸어요! 이제 <b>다른 물체</b>도 굴려서 <b>둘레 ÷ 지름</b> 값을 비교해 보세요.';
   }
@@ -1281,7 +1281,7 @@ function buildSummary(){
   const moved=(M2&&M2.moved)?M2.moved:0;
   if(moved>0) parts.push('🟦 미션 3 — 조각 <b>'+moved+'개</b>를 옮겨 원을 <b>직사각형</b>으로 바꿔 보았어요.');
   else parts.push('🟦 미션 3 — 원을 부채꼴로 잘라 옮기면 <b>직사각형</b>에 가까워졌어요.');
-  parts.push('💡 핵심 — <b>원주율(π)</b>은 둘레 ÷ 지름으로, 약 <b>3.14</b>예요.');
+  parts.push('💡 핵심 — <b>원주율</b>은 둘레 ÷ 지름으로, 약 <b>3.14</b>예요.');
   parts.push('❓ 남은 물음 — 지름만 알면 둘레와 넓이를 정말 구할 수 있을까요? 직사각형의 가로와 세로는 원의 어디일까요?');
   el.innerHTML=parts.map(function(p){return '<div class="sline">'+p+'</div>';}).join('');
 }
